@@ -1,0 +1,20 @@
+name: sarice
+channels: [conda-forge]
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas
+  - xarray
+  - netcdf4
+  - rioxarray
+  - rasterio
+  - scipy
+  - scikit-learn
+  - matplotlib
+  - requests
+  - cdsapi
+  - shapely
+  - tqdm
+  - pip
+  - pip:
+      - torch
