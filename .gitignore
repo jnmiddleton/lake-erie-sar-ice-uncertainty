@@ -1,0 +1,17 @@
+# secrets – never commit
+.cdsapirc
+.env
+*.env
+*credentials*
+*token*
+
+# data and large outputs
+data/
+results/*.pt
+results/*.parquet
+*.zip
+*.tif
+
+# Python / notebooks
+__pycache__/
+.ipynb_checkpoints/
