@@ -1,0 +1,76 @@
+<graph id="s1_preproc">
+  <version>1.0</version>
+
+  <!-- 1. Read the zipped Sentinel-1 scene -->
+  <node id="Read"><operator>Read</operator>
+    <parameters><file>${input}</file></parameters></node>
+
+  <!-- 2. Precise orbit for accurate geolocation -->
+  <node id="Orbit"><operator>Apply-Orbit-File</operator>
+    <sources><sourceProduct refid="Read"/></sources>
+    <parameters><orbitType>Sentinel Precise (Auto Download)</orbitType>
+      <continueOnFail>true</continueOnFail></parameters></node>
+
+  <!-- 3. Remove thermal noise (important for VH over water) -->
+  <node id="Thermal"><operator>ThermalNoiseRemoval</operator>
+    <sources><sourceProduct refid="Orbit"/></sources>
+    <parameters><removeThermalNoise>true</removeThermalNoise></parameters></node>
+
+  <!-- 4. Remove invalid pixels at the scene borders -->
+  <node id="Border"><operator>Remove-GRD-Border-Noise</operator>
+    <sources><sourceProduct refid="Thermal"/></sources>
+    <parameters><borderLimit>500</borderLimit><trimThreshold>0.5</trimThreshold></parameters></node>
+
+  <!-- 5. Calibrate to sigma nought -->
+  <node id="Calib"><operator>Calibration</operator>
+    <sources><sourceProduct refid="Border"/></sources>
+    <parameters><outputSigmaBand>true</outputSigmaBand></parameters></node>
+
+  <!-- 6. Multilook 8 x 8: 10 m pixels to 80 m, less speckle -->
+  <node id="Multilook"><operator>Multilook</operator>
+    <sources><sourceProduct refid="Calib"/></sources>
+    <parameters><nRgLooks>8</nRgLooks><nAzLooks>8</nAzLooks>
+      <outputIntensity>true</outputIntensity>
+      <grSquarePixel>false</grSquarePixel></parameters></node>
+
+  <!-- 7. Cut to the Lake Erie area -->
+  <node id="Subset"><operator>Subset</operator>
+    <sources><sourceProduct refid="Multilook"/></sources>
+    <parameters><geoRegion>POLYGON((-83.6 41.3, -78.8 41.3, -78.8 43.0, -83.6 43.0, -83.6 41.3))</geoRegion>
+      <copyMetadata>true</copyMetadata></parameters></node>
+
+  <!-- 8. Speckle filter -->
+  <node id="Speckle"><operator>Speckle-Filter</operator>
+    <sources><sourceProduct refid="Subset"/></sources>
+    <parameters><filter>Refined Lee</filter></parameters></node>
+
+  <!-- 9. Terrain correction to UTM 17N at 80 m, keep incidence angle -->
+  <node id="TC"><operator>Terrain-Correction</operator>
+    <sources><sourceProduct refid="Speckle"/></sources>
+    <parameters><demName>SRTM 1Sec HGT</demName>
+      <pixelSpacingInMeter>80.0</pixelSpacingInMeter>
+      <mapProjection>EPSG:32617</mapProjection>
+      <nodataValueAtSea>false</nodataValueAtSea>
+      <saveIncidenceAngleFromEllipsoid>true</saveIncidenceAngleFromEllipsoid>
+      <saveSelectedSourceBand>true</saveSelectedSourceBand></parameters></node>
+
+  <!-- 10. Convert to dB and fix the band order: VV_dB, VH_dB, inc_angle -->
+  <node id="dB"><operator>BandMaths</operator>
+    <sources><sourceProduct refid="TC"/></sources>
+    <parameters><targetBands>
+      <targetBand><name>VV_dB</name><type>float32</type>
+        <expression>Sigma0_VV &gt; 0 ? 10*log10(Sigma0_VV) : NaN</expression>
+        <noDataValue>NaN</noDataValue></targetBand>
+      <targetBand><name>VH_dB</name><type>float32</type>
+        <expression>Sigma0_VH &gt; 0 ? 10*log10(Sigma0_VH) : NaN</expression>
+        <noDataValue>NaN</noDataValue></targetBand>
+      <targetBand><name>inc_angle</name><type>float32</type>
+        <expression>incidenceAngleFromEllipsoid</expression>
+        <noDataValue>NaN</noDataValue></targetBand>
+    </targetBands></parameters></node>
+
+  <!-- 11. Write a GeoTIFF -->
+  <node id="Write"><operator>Write</operator>
+    <sources><sourceProduct refid="dB"/></sources>
+    <parameters><file>${output}</file><formatName>GeoTIFF-BigTIFF</formatName></parameters></node>
+</graph>
