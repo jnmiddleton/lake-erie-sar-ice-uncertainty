@@ -1,7 +1,7 @@
 <graph id="s1_preproc">
   <version>1.0</version>
 
-  <!-- 1. Read the zipped Sentinel-1 scene -->
+  <!-- 1. Read the unzipped Sentinel-1 scene (manifest.safe) -->
   <node id="Read"><operator>Read</operator>
     <parameters><file>${input}</file></parameters></node>
 
@@ -69,8 +69,8 @@
         <noDataValue>NaN</noDataValue></targetBand>
     </targetBands></parameters></node>
 
-  <!-- 11. Write a GeoTIFF -->
+  <!-- 11. Write a standard GeoTIFF (faster than BigTIFF; files are small at 80 m) -->
   <node id="Write"><operator>Write</operator>
     <sources><sourceProduct refid="dB"/></sources>
-    <parameters><file>${output}</file><formatName>GeoTIFF-BigTIFF</formatName></parameters></node>
+    <parameters><file>${output}</file><formatName>GeoTIFF</formatName></parameters></node>
 </graph>
