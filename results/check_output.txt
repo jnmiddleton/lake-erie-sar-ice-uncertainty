@@ -1,0 +1,111 @@
+Warning 1: TIFFReadDirectory:Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+Warning 1: TIFFReadDirectory:Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+Warning 1: TIFFReadDirectory:Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+Warning 1: TIFFReadDirectory:Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+Warning 1: TIFFReadDirectory:Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+Warning 1: TIFFReadDirectory:Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+Warning 1: TIFFReadDirectory:Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+Warning 1: TIFFReadDirectory:Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+Warning 1: TIFFReadDirectory:Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+Warning 1: TIFFReadDirectory:Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+Warning 1: TIFFReadDirectory:Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+Warning 1: TIFFReadDirectory:Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+Warning 1: TIFFReadDirectory:Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+Warning 1: TIFFReadDirectory:Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+Warning 1: TIFFReadDirectory:Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+Warning 1: TIFFReadDirectory:Sum of Photometric type-related color channels and ExtraSamples doesn't match SamplesPerPixel. Defining non-color channels as ExtraSamples.
+
+========== A. Winter 2019: labels and ERA5 ==========
+LABELS
+  dimensions: {'time': 76, 'latitude': 122, 'longitude': 344}
+  dates: 2019-01-15 to 2019-03-31
+  values: 0 to 100 %  (expect 0 to 100)
+  lake-mean ice: max 94 %  (expect clearly above 0)
+ERA5
+  variables: ['u10', 'v10', 't2m']
+  times: 2019-01-01T00:00 to 2019-04-30T23:00
+  2 m temperature: -28 to 26 C  (expect about -30 to +15 in Jan-Mar)
+  10 m wind: 0.0 to 22.5 m/s  (expect about 0 to 25)
+SCENE DATES WITHOUT A LABEL: none  (good)
+  map saved: results/check_labels_2019.png
+
+========== A. Winter 2025: labels and ERA5 ==========
+LABELS
+  dimensions: {'time': 76, 'latitude': 122, 'longitude': 344}
+  dates: 2025-01-15 to 2025-03-31
+  values: 0 to 100 %  (expect 0 to 100)
+  lake-mean ice: max 96 %  (expect clearly above 0)
+ERA5
+  variables: ['u10', 'v10', 't2m']
+  times: 2025-01-01T00:00 to 2025-04-30T23:00
+  2 m temperature: -27 to 29 C  (expect about -30 to +15 in Jan-Mar)
+  10 m wind: 0.0 to 17.2 m/s  (expect about 0 to 25)
+SCENE DATES WITHOUT A LABEL: none  (good)
+  map saved: results/check_labels_2025.png
+
+========== B. Selected scenes vs processed files ==========
+  selected scenes: 17   processed GeoTIFFs: 17
+
+========== C. Checking each GeoTIFF ==========
+
+  20190122T232408
+  VV -18.5 dB, VH -30.4 dB, angle 32-46 deg, lake ice 46.4 %, patches ~43
+
+  20190129T231553
+  VV -8.2 dB, VH -22.4 dB, angle 31-44 deg, lake ice 62.5 %, patches ~21
+
+  20190203T232407
+  VV -19.7 dB, VH -31.0 dB, angle 32-46 deg, lake ice 86.4 %, patches ~43
+
+  20190222T231552
+  VV -18.1 dB, VH -27.7 dB, angle 31-44 deg, lake ice 88.1 %, patches ~21
+
+  20190311T232407
+  VV -17.3 dB, VH -30.2 dB, angle 32-46 deg, lake ice 81.5 %, patches ~43
+
+  20190318T231552
+  VV -15.3 dB, VH -30.1 dB, angle 31-44 deg, lake ice 43.1 %, patches ~21
+
+  20190323T232407
+  VV -21.4 dB, VH -33.7 dB, angle 32-46 deg, lake ice 6.3 %, patches ~42
+
+  20190330T231553
+  VV -17.1 dB, VH -31.2 dB, angle 31-44 deg, lake ice 13.8 %, patches ~21
+
+  20250121T231613
+  VV -9.8 dB, VH -26.4 dB, angle 31-43 deg, lake ice 39.1 %, patches ~14
+
+  20250126T232444
+  VV -17.4 dB, VH -28.8 dB, angle 32-46 deg, lake ice 88.2 %, patches ~26
+
+  20250202T231634
+  VV -16.1 dB, VH -27.7 dB, angle 31-46 deg, lake ice 87.8 %, patches ~32
+
+  20250207T232443
+  VV -15.4 dB, VH -26.7 dB, angle 32-46 deg, lake ice 91.6 %, patches ~26
+
+  20250214T231612
+  VV -11.6 dB, VH -23.7 dB, angle 31-43 deg, lake ice 90.8 %, patches ~14
+
+  20250226T231611
+  VV -18.6 dB, VH -28.9 dB, angle 31-43 deg, lake ice 89.4 %, patches ~14
+
+  20250303T232443
+  VV -19.8 dB, VH -29.4 dB, angle 32-46 deg, lake ice 64.7 %, patches ~26
+
+  20250310T231612
+  VV -18.1 dB, VH -31.0 dB, angle 31-43 deg, lake ice 34.3 %, patches ~14
+
+  20250315T232443
+  VV -20.1 dB, VH -33.2 dB, angle 32-46 deg, lake ice 7.3 %, patches ~26
+
+========== Summary per winter ==========
+        scenes  patches_preview  mean_lake_ice
+winter                                        
+2019         8              255           53.5
+2025         9              192           65.9
+
+Free disk space: 617 GB (Step 6 needs roughly 1-3 GB for patches)
+
+READY for Step 6
+Check the images in results/qa/: the cyan lake outline should sit on the lake shore.
